@@ -19,7 +19,11 @@
   var destino = "https://organicodochico.com.br/";
   var etiqueta = "utm_source=whatsapp&utm_medium=crm&utm_campaign=tpl-parceiros&utm_id=tpl-parceiros";
   var busca = window.location.search.replace(/^\?/, "");
-  var jaTemOrigem = /(^|&)(utm_[a-z_]+|fbclid|gclid|gbraid|wbraid|dclid|msclkid|ttclid)=/i.test(busca);
+  var jaTemOrigem = false;
+  // URLSearchParams le o nome como a loja le (inclusive codificado, como utm%5Fsource).
+  new URLSearchParams(busca).forEach(function (valor, nome) {
+    if (/^(utm_[a-z_]+|fbclid|gclid|gbraid|wbraid|dclid|msclkid|ttclid)$/i.test(nome)) jaTemOrigem = true;
+  });
   if (!jaTemOrigem) busca = busca ? busca + "&" + etiqueta : etiqueta;
   window.location.replace(destino + "?" + busca);
 })();
