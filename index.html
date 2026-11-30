@@ -5,7 +5,10 @@
   no histórico do Git (commit d1d9eda4). Como trazer de volta: ver o LEIA-ME.md.
 
   Link sem etiqueta de origem ganha a do WhatsApp, no padrão do CRM.
-  Link que já tem etiqueta (utm_*) ou código de clique de anúncio segue como veio.
+  Link que já tem etiqueta (utm_*) ou código de clique de outro anúncio segue como veio.
+  O fbclid sozinho não conta como origem: a Meta pode pôr esse código no botão do
+  WhatsApp. Ele é mantido e a etiqueta entra junto. A etiqueta não leva utm_id de
+  propósito: com utm_id e fbclid, o placar do CRM contaria uma campanha da Meta.
   Os logos desta pasta continuam no ar, nos mesmos endereços.
 -->
 <html lang="pt-BR">
@@ -17,19 +20,19 @@
 <script>
 (function () {
   var destino = "https://organicodochico.com.br/";
-  var etiqueta = "utm_source=whatsapp&utm_medium=crm&utm_campaign=tpl-parceiros&utm_id=tpl-parceiros";
+  var etiqueta = "utm_source=whatsapp&utm_medium=crm&utm_campaign=tpl-parceiros";
   var busca = window.location.search.replace(/^\?/, "");
   var jaTemOrigem = false;
   // URLSearchParams le o nome como a loja le (inclusive codificado, como utm%5Fsource).
-  new URLSearchParams(busca).forEach(function (valor, nome) {
-    if (/^(utm_[a-z_]+|fbclid|gclid|gbraid|wbraid|dclid|msclkid|ttclid)$/i.test(nome)) jaTemOrigem = true;
+  new URLSearchParams(window.location.search).forEach(function (valor, nome) {
+    if (/^(utm_[a-z_]+|gclid|gbraid|wbraid|dclid|msclkid|ttclid)$/i.test(nome)) jaTemOrigem = true;
   });
   if (!jaTemOrigem) busca = busca ? busca + "&" + etiqueta : etiqueta;
   window.location.replace(destino + "?" + busca);
 })();
 </script>
 <!-- Dentro do noscript de propósito: fora dele, este atalho poderia vencer o script e perder a etiqueta do link. -->
-<noscript><meta http-equiv="refresh" content="0; url=https://organicodochico.com.br/?utm_source=whatsapp&amp;utm_medium=crm&amp;utm_campaign=tpl-parceiros&amp;utm_id=tpl-parceiros"></noscript>
+<noscript><meta http-equiv="refresh" content="0; url=https://organicodochico.com.br/?utm_source=whatsapp&amp;utm_medium=crm&amp;utm_campaign=tpl-parceiros"></noscript>
 <meta name="theme-color" content="#1C5A3A">
 <link rel="icon" type="image/png" href="logo-organico-do-chico-verde.png">
 <link rel="apple-touch-icon" href="logo-organico-do-chico-fundo-verde.png">
@@ -44,6 +47,6 @@
 </style>
 </head>
 <body>
-<p>Abrindo a loja… <a href="https://organicodochico.com.br/?utm_source=whatsapp&amp;utm_medium=crm&amp;utm_campaign=tpl-parceiros&amp;utm_id=tpl-parceiros">Se não abrir, toque aqui.</a></p>
+<p>Abrindo a loja… <a href="https://organicodochico.com.br/?utm_source=whatsapp&amp;utm_medium=crm&amp;utm_campaign=tpl-parceiros">Se não abrir, toque aqui.</a></p>
 </body>
 </html>
