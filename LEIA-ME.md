@@ -1,3 +1,10 @@
+> **30/11/2026: esta página agora leva à loja (organicodochico.com.br).**
+> O `index.html` só redireciona. Link sem etiqueta de origem ganha a do WhatsApp.
+> A página de cadastro de restaurantes está no histórico (commit `d1d9eda4`).
+> Para trazê-la de volta: `git checkout d1d9eda4 -- index.html LEIA-ME.md`, e depois commit e push na `main`.
+> Antes disso, confira se as informações e o formulário ainda valem.
+> O guia abaixo é o da página antiga.
+
 # Landing Foodservice — Orgânico do Chico
 
 Página para capturar cadastros de CNPJ de restaurantes/foodservice.
